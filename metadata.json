@@ -1,0 +1,6 @@
+{
+  "name": "Dr. Edson Marques — Reprodução Humana e FIV",
+  "description": "Atendimento em reprodução humana, fertilização in vitro, investigação da infertilidade e obstetrícia em Rio Verde – GO.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
