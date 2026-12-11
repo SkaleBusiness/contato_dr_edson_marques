@@ -1,14 +1,12 @@
 import { useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 
 export function HeroPortrait() {
   const [imageError, setImageError] = useState(false);
   const shouldReduceMotion = useReducedMotion();
-  const { scrollY } = useScroll();
-  const parallaxY = useTransform(scrollY, [0, 360], [0, shouldReduceMotion ? 0 : 18]);
 
   return (
-    <div className="relative w-full h-[41svh] min-h-[290px] max-h-[410px] sm:h-[395px] overflow-hidden select-none">
+    <div className="relative w-full h-[38svh] min-h-[260px] max-h-[370px] sm:h-[385px] overflow-hidden select-none">
       {/* Subtle pearlescent backdrop behind portrait */}
       <div
         aria-hidden="true"
@@ -17,11 +15,10 @@ export function HeroPortrait() {
 
       {!imageError ? (
         <motion.div
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 1.04 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, scale: 1.02 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1] }}
-          style={{ y: parallaxY }}
-          className="relative w-full h-full will-change-transform"
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="relative w-full h-full"
         >
           <img
             src="/assets/aistudio/image_da34913e.png"

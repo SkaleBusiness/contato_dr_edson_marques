@@ -37,7 +37,7 @@ export function GlassActionButtons() {
         'bg-[#FAF8F5]/12 text-[#FAF8F5] ring-1 ring-inset ring-[#EDF4F7]/28',
       arrowColorClass: 'text-[#EDF4F7]/85',
       icon: <WhatsAppIcon className="w-[21px] h-[21px]" />,
-      delay: 0.24,
+      delay: 0.12,
     },
     {
       channel: DOCTOR_CHANNELS.clinic_location,
@@ -48,7 +48,7 @@ export function GlassActionButtons() {
         'bg-white/60 text-[#18354A] ring-1 ring-inset ring-white/85',
       arrowColorClass: 'text-[#365C75]',
       icon: <LocationPinIcon className="w-[20px] h-[20px]" />,
-      delay: 0.32,
+      delay: 0.17,
     },
     {
       channel: DOCTOR_CHANNELS.google_reviews,
@@ -59,7 +59,7 @@ export function GlassActionButtons() {
         'bg-[#EDF4F7]/80 text-[#18354A] ring-1 ring-inset ring-white/90',
       arrowColorClass: 'text-[#365C75]',
       icon: <ReviewStarIcon className="w-[20px] h-[20px]" />,
-      delay: 0.4,
+      delay: 0.22,
     },
   ];
 
@@ -72,10 +72,10 @@ export function GlassActionButtons() {
       {buttons.map((item) => (
         <motion.div
           key={item.channel.key}
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
-            duration: 0.56,
+            duration: 0.4,
             delay: shouldReduceMotion ? 0 : item.delay,
             ease: [0.22, 1, 0.36, 1],
           }}

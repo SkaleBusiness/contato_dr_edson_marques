@@ -1,21 +1,12 @@
-import { motion, useReducedMotion } from 'motion/react';
 import { DOCTOR_PROFILE } from '../config/doctorLinks';
 
 export function InstitutionalFooter() {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
-    <motion.footer
-      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className="w-full pt-10 pb-safe-bottom text-center"
-    >
+    <footer className="w-full pt-8 pb-safe-bottom text-center">
       {/* Fine horizontal editorial divider */}
       <div
         aria-hidden="true"
-        className="mx-auto mb-7 h-px w-full max-w-[320px] bg-gradient-to-r from-transparent via-[#8EADBF]/45 to-transparent"
+        className="mx-auto mb-6 h-px w-full max-w-[320px] bg-gradient-to-r from-transparent via-[#8EADBF]/45 to-transparent"
       />
 
       <div className="space-y-1.5 text-[#365C75]">
@@ -33,14 +24,14 @@ export function InstitutionalFooter() {
         </p>
       </div>
 
-      <p className="mt-4 font-sans text-[11px] font-normal text-[#365C75]/75">
+      <p className="mt-3.5 font-sans text-[11px] font-normal text-[#365C75]/75">
         {DOCTOR_PROFILE.cfmNotice}
       </p>
 
       {/* Secondary fine divider before agency credit */}
       <div
         aria-hidden="true"
-        className="mx-auto my-6 h-px w-28 bg-gradient-to-r from-transparent via-[#8EADBF]/45 to-transparent"
+        className="mx-auto my-5 h-px w-28 bg-gradient-to-r from-transparent via-[#8EADBF]/45 to-transparent"
       />
 
       <div className="flex flex-col items-center">
@@ -60,7 +51,7 @@ export function InstitutionalFooter() {
               src="/assets/aistudio/5_c0724c72.png"
               alt="Skale Marketing"
               referrerPolicy="no-referrer"
-              loading="lazy"
+              loading="eager"
               decoding="async"
               className="h-14 sm:h-16 w-auto object-contain grayscale contrast-125 mix-blend-multiply opacity-90 group-hover:opacity-100 transition-opacity duration-200"
             />
@@ -71,6 +62,6 @@ export function InstitutionalFooter() {
           </span>
         </a>
       </div>
-    </motion.footer>
+    </footer>
   );
 }
